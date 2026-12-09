@@ -10,6 +10,6 @@ download github sub-folder via one click, copy the single file's source code eas
 
 ## Notes
 
-Changed in this import: `@namespace` added, version `1` became `1.0.0`, unused `GM_setClipboard` grant removed, `@license Unlicense` added (please confirm), repo update and support links added.
+Imported with metadata fixes: `@namespace` added, version `1` became `1.0.0`, unused `GM_setClipboard` grant removed, `@license Unlicense` set (please confirm), repo update and support links added.
 
-Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog.
+Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog. The link only works after the repo is pushed.

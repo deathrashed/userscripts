@@ -2,7 +2,7 @@
 
 Download photos and videos from Instagram posts in one click, including Stories, Reels, and profile pictures.
 
-- Kind: third-party (unmodified)
+- Kind: third-party (unmodified except header locales)
 - Author: SN-Koarashi (5026)
 - Version: 4.0.3
 - Licence: GPL-3.0-only
@@ -12,6 +12,6 @@ Download photos and videos from Instagram posts in one click, including Stories,
 
 ## Notes
 
-This file is a byte-for-byte copy of the installed script, so its licence and author are kept as they are. No lint findings. Large file (about 296 KB).
+Header locale tags removed (English only). It still loads non-English locale files at runtime via `@resource LOCALE_MANIFEST` and contains translated strings. Removing them changes behaviour, so it is left as is.
 
-Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog.
+Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog. The link only works after the repo is pushed.

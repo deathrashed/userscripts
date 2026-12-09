@@ -2,7 +2,7 @@
 
 Perpetual pages - powerful auto-pager script. Auto fetching next paginated web pages and inserting into current page for infinite scroll. Support thousands of web sites without any rule.
 
-- Kind: third-party (unmodified)
+- Kind: third-party (unmodified except header locales)
 - Author: hoothin
 - Version: 1.9.37.134
 - Licence: MPL-2.0
@@ -12,6 +12,6 @@ Perpetual pages - powerful auto-pager script. Auto fetching next paginated web p
 
 ## Notes
 
-This file is a byte-for-byte copy of the installed script, so its licence and author are kept as they are. Upstream issues, not changed here: version `1.9.37.134` is not semver; broad `@match`; an `eval`-like call; the icon is an inline `data:` URI. Large file (785 KB).
+Header locale tags removed (English only). About 2,700 non-English lines remain (translations in code). Removing them is a large change to a third-party script; left as is. Upstream issues: non-semver version; broad `@match`; eval-like call; inline `data:` icon.
 
-Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog.
+Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog. The link only works after the repo is pushed.

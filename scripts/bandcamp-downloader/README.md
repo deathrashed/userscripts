@@ -2,7 +2,7 @@
 
 Adds a sidebar to download songs from Bandcamp.
 
-- Kind: third-party (unmodified)
+- Kind: third-party (unmodified except header locales)
 - Author: Caassiiee
 - Version: 1.0
 - Licence: GPL-3.0-only
@@ -12,6 +12,6 @@ Adds a sidebar to download songs from Bandcamp.
 
 ## Notes
 
-This file is a byte-for-byte copy of the installed script, so its licence and author are kept as they are. Upstream issues, not changed here: version is `1.0` (not semver); `GM_notification` is granted but unused; `GM_xmlhttpRequest` is used with no `@connect`.
+Header locale tags: none. Upstream issues, not changed: version `1.0` is not semver; `GM_notification` granted but unused; `GM_xmlhttpRequest` used with no `@connect`.
 
-Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog.
+Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog. The link only works after the repo is pushed.

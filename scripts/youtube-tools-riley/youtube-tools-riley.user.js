@@ -2075,9 +2075,9 @@
   async function videoDislike() {
     validoUrl = document.location.href;
 
-    const validoVentana = $e("#below > ytd-watch-metadata > div");
+    const validMetaRow = $e("#below > ytd-watch-metadata > div");
     if (
-      validoVentana != undefined &&
+      validMetaRow != undefined &&
       document.location.href.split("?v=")[0].includes("youtube.com/watch")
     ) {
       validoUrl = paramsVideoURL();
@@ -2135,12 +2135,12 @@
   // dislikes shorts + views button (viewCount from Return YouTube Dislike API)
   async function shortDislike() {
     validoUrl = document.location.href;
-    const validoVentanaShort = $m(
+    const validShortsMetaRow = $m(
       "#button-bar > reel-action-bar-view-model > dislike-button-view-model > toggle-button-view-model > button-view-model > label > div > span",
     );
 
     if (
-      validoVentanaShort != undefined &&
+      validShortsMetaRow != undefined &&
       document.location.href.split("/")[3] === "shorts"
     ) {
       validoUrl = document.location.href.split("/")[4];
@@ -2175,8 +2175,8 @@
         }
       }
       if (dislikes != null) {
-        for (let i = 0; i < validoVentanaShort.length; i++) {
-          validoVentanaShort[i].textContent = `${FormatterNumber(dislikes, 0)}`;
+        for (let i = 0; i < validShortsMetaRow.length; i++) {
+          validShortsMetaRow[i].textContent = `${FormatterNumber(dislikes, 0)}`;
         }
       }
       if (__ytToolsRuntime.updateShortsViewsButton)
@@ -3622,7 +3622,7 @@
   // botons bottom video player
 
   const thumbnailVideo = `
-  <button title="Image video" class="botones_div" type="button" id="imagen">
+  <button title="Image video" class="botones_div" type="button" id="image-btn">
 
   <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-photo-down" width="24"
     height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
@@ -4346,7 +4346,7 @@
       <i class="fa fa-camera"></i>
       <span class="background-image-text">Select image</span>
     </span>
-    <button id="remove-background-image" class="remove-background-image" title="Quitar fondo">&times;</button>
+    <button id="remove-background-image" class="remove-background-image" title="Remove background">&times;</button>
   </div>
 </div>
       <div class="themes-hidden">
@@ -5087,7 +5087,7 @@
     if (isWatchPage()) {
       setTimeout(() => {
         const isCurrentlyActive = isCinematicActive();
-        // Si la sincronización está activa, funciona como antes
+        // If sync is active, it works as before
         if (settings.syncCinematic) {
           if (settings.cinematicLighting && !isCurrentlyActive) {
             toggleCinematicLighting();
@@ -5095,7 +5095,7 @@
             toggleCinematicLighting();
           }
         } else {
-          // Si NO está activa, solo mostrar/ocultar #cinematics
+          // If sync is NOT active, only show/hide #cinematics
           const cinematicDiv = $id("cinematics");
           if (cinematicDiv) {
             cinematicDiv.style.display = settings.cinematicLighting
@@ -5413,7 +5413,7 @@
       const video = $e("video");
       const miniPlayer = $e(".ytp-miniplayer-ui");
       if ((video && document.location.href.includes("watch")) || miniPlayer) {
-        // Solo si el video cambió o no está configurado
+        // Only if the video changed or is not configured yet
         if (video !== currentVideo || !isSetup) {
           cleanup(true); // Limpieza completa antes de crear uno nuevo
           setupAudioAnalyzer(video);
@@ -5451,12 +5451,12 @@
             const data = JSON.parse(script.innerText);
             if (data["@type"] === "VideoObject") {
               const description =
-                `📅 Date published: ${data.uploadDate || "No disponible"}\n` +
-                `Author: ${data.author || "No disponible"}\n` +
-                `🎬 Name video: ${data.name || "No disponible"}\n` +
-                `🖼️ Thumbnail: ${Array.isArray(data.thumbnailUrl) ? data.thumbnailUrl.join(", ") : data.thumbnailUrl || "No disponible"}\n` +
-                `📝 Description: ${data.description || "No disponible"}\n\n\n` +
-                `🎭 Category: ${data.genre || "No disponible"}\n`;
+                `📅 Date published: ${data.uploadDate || "Not available"}\n` +
+                `Author: ${data.author || "Not available"}\n` +
+                `🎬 Name video: ${data.name || "Not available"}\n` +
+                `🖼️ Thumbnail: ${Array.isArray(data.thumbnailUrl) ? data.thumbnailUrl.join(", ") : data.thumbnailUrl || "Not available"}\n` +
+                `📝 Description: ${data.description || "Not available"}\n\n\n` +
+                `🎭 Category: ${data.genre || "Not available"}\n`;
 
               navigator.clipboard.writeText(description);
             }
@@ -5515,7 +5515,7 @@
               botones[i].textContent = "Translated";
             })
             .catch((err) => {
-              console.error("Error en la traducción:", err);
+              console.error("Translation error:", err);
             });
         });
       });
@@ -5532,7 +5532,7 @@
 
       if (avatars.length > 0 && settings.avatars) {
         limpiarHTML(".yt-image-avatar-download");
-        agregarBotonesDescarga();
+        addDownloadButtons();
       }
 
       const divEl = $e("#content-text");
@@ -5573,7 +5573,7 @@
       observer.observe(contentScrollable);
     }
 
-    function agregarBotonesDescarga() {
+    function addDownloadButtons() {
       const avatars = $m(
         "#author-thumbnail-button #img.style-scope.yt-img-shadow",
       );
@@ -5610,7 +5610,7 @@
             document.body.removeChild(link);
             URL.revokeObjectURL(blobUrl);
           } catch (error) {
-            console.error("Error al descargar la imagen:", error);
+            console.error("Error downloading the image:", error);
           }
         };
 
@@ -5705,7 +5705,7 @@
         title: "Classic mode",
         ariaLabel: "Classic mode",
         iconSvg: classicIconSvg,
-        labelText: "Clásico",
+        labelText: "Classic",
         onclick: redirectToClassic,
       });
       const viewsBtn = createReelBarButton({
@@ -6431,7 +6431,7 @@
     }
     // Invertir contenido
 
-    const btnImagen = $e("#imagen");
+    const btnImage = $e("#image-btn");
     const formularioButtons = $e("#eyes");
 
     function initClickEvent() {
@@ -6447,7 +6447,7 @@
           const video = $e("video.video-stream.html5-main-video");
 
           if (!video) {
-            console.log("No se encontró el video en la página.");
+            console.log("Video not found on the page.");
             return;
           }
 
@@ -6466,7 +6466,7 @@
               option.click();
             } else {
               console.log(
-                "Opción no encontrada, intenta aumentar el tiempo de espera.",
+                "Option not found; try increasing the timeout.",
               );
             }
           }, 1000);
@@ -6543,8 +6543,8 @@
       });
     }
 
-    if (btnImagen != undefined) {
-      btnImagen.onclick = () => {
+    if (btnImage != undefined) {
+      btnImage.onclick = () => {
         if ($e("#cinematics > div") != undefined || videoFull != undefined) {
           const parametrosURL = new URLSearchParams(window.location.search);
           let enlace = parametrosURL.get("v");
@@ -6569,22 +6569,22 @@
                 );
                 const imageUrlObject = URL.createObjectURL(blob);
 
-                const enlaceDescarga = $cl("a");
-                enlaceDescarga.href = imageUrlObject;
+                const downloadLink = $cl("a");
+                downloadLink.href = imageUrlObject;
                 const titleVideo = $e(
                   "h1.style-scope.ytd-watch-metadata",
                 ).innerText;
-                enlaceDescarga.download = `${titleVideo}_maxresdefault.jpg`;
-                enlaceDescarga.click();
+                downloadLink.download = `${titleVideo}_maxresdefault.jpg`;
+                downloadLink.click();
 
                 URL.revokeObjectURL(imageUrlObject);
               } else {
-                console.log("La imagen no excede los 20 KB. No se descargará.");
+                console.log("The image is not larger than 20 KB. It will not be downloaded.");
               }
             })
             .catch((error) => {
               alert("No found image");
-              console.error("Error al obtener la imagen:", error);
+              console.error("Error fetching the image:", error);
             });
         }
       };
@@ -6653,7 +6653,7 @@
               .then(() => {})
               .catch((error) => {
                 console.error(
-                  "Error al activar el modo Picture-in-Picture:",
+                  "Error enabling Picture-in-Picture mode:",
                   error,
                 );
               });
@@ -6695,14 +6695,14 @@
         canvas.height = video.videoHeight;
         const context = canvas.getContext("2d");
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const imagenURL = canvas.toDataURL("image/png");
-        const enlaceDescarga = $cl("a");
-        enlaceDescarga.href = imagenURL;
+        const imageDataURL = canvas.toDataURL("image/png");
+        const downloadLink = $cl("a");
+        downloadLink.href = imageDataURL;
         const titleVideo = $e("h1.style-scope.ytd-watch-metadata").innerText;
-        enlaceDescarga.download = `${video.currentTime.toFixed(
+        downloadLink.download = `${video.currentTime.toFixed(
           0,
         )}s_${titleVideo}.png`;
-        enlaceDescarga.click();
+        downloadLink.click();
       };
     } else {
       const containerButtons = $e(".containerButtons");
@@ -6877,7 +6877,7 @@
     clearInterval(renderizarButtons);
   }
 
-  console.log("Script en ejecución by: DeveloperMDCM");
+  console.log("Script running, by: DeveloperMDCM");
   const HEADER_STYLE = "color: #F00; font-size: 24px; font-family: sans-serif;";
   const MESSAGE_STYLE =
     "color: #00aaff; font-size: 16px; font-family: sans-serif;";
@@ -7483,14 +7483,14 @@
         Notify("success", "Cinematic mode disabled");
       }
 
-      // Aplicar el comportamiento según el estado de sincronización
+      // Apply the behaviour for the current sync state
       if (syncToggle.checked) {
-        // Si hay sincronización, usar toggleCinematicLighting
+        // If sync is on, use toggleCinematicLighting
         setTimeout(() => {
           toggleCinematicLighting();
         }, 300);
       } else {
-        // Si no hay sincronización, aplicar display inmediatamente
+        // If sync is off, apply the display immediately
         if (cinematicDiv) {
           cinematicDiv.style.display = cinematicToggle.checked
             ? "block"
@@ -7510,7 +7510,7 @@
 
       if (syncToggle.checked) {
         Notify("success", "Sync with YouTube enabled");
-        // Si se activa la sincronización y el modo cinematic está activado, sincronizar con YouTube
+        // If sync is turned on and cinematic mode is on, sync with YouTube
         if (cinematicToggle.checked) {
           setTimeout(() => {
             toggleCinematicLighting();
@@ -7518,7 +7518,7 @@
         }
       } else {
         Notify("success", "Sync with YouTube disabled");
-        // Si se desactiva la sincronización, aplicar inmediatamente el estado del toggle
+        // If sync is turned off, apply the toggle state immediately
         if (cinematicDiv) {
           cinematicDiv.style.display = cinematicToggle.checked
             ? "block"

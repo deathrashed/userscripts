@@ -2,7 +2,7 @@
 
 Finds larger or original versions of images and videos for 11,000+ websites, including a powerful media popup and download feature
 
-- Kind: third-party (unmodified)
+- Kind: third-party (unmodified except header locales)
 - Author: qsniyg
 - Version: 2026.11.0
 - Licence: Apache-2.0
@@ -12,6 +12,6 @@ Finds larger or original versions of images and videos for 11,000+ websites, inc
 
 ## Notes
 
-This file is a byte-for-byte copy of the installed script, so its licence and author are kept as they are. Upstream issues, not changed here: broad `@match`/`@include` (by design for a site-wide tool); `eval`-like calls inside the bundled code; unused grants (`GM_download`, `GM.setClipboard`, `GM_cookie`). Large file (3.7 MB).
+Header locale tags removed (English only). Translations remain inside the code (bundled locale data, about 60 non-English lines); removing them is a code change to a third-party bundle. Upstream issues, not changed: broad `@match`/`@include` (by design); eval-like calls in the bundle; unused grants.
 
-Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog.
+Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog. The link only works after the repo is pushed.

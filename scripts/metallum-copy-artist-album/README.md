@@ -10,6 +10,6 @@ Adds a button next to each album title, when clicked 'artist name - album name' 
 
 ## Notes
 
-Changed in this import: repo update and support links added; empty tags removed. Still open: no `@license` (this is a fork of the Row/metal-archives-userscripts script, so the licence needs confirming); no `'use strict'`.
+Imported with fixes: repo update and support links added. Open: no `@license` (fork of Row/metal-archives-userscripts; licence needs confirming); no `'use strict'`.
 
-Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog.
+Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog. The link only works after the repo is pushed.

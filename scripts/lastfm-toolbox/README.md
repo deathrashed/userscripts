@@ -10,6 +10,6 @@ A context-aware popup with over 60 curated services across 8 categories, injecte
 
 ## Notes
 
-Changed in this import: version `6` became `6.0.0`, homepage and support links added. Update channel stays on Greasy Fork. The separate repo `deathrashed/lastfm-userscript` is the upstream for this script. Check which copy is current before editing either. 17 `innerHTML` assignments remain for manual review.
+Imported with fixes: version `6` became `6.0.0`, homepage and support links added. Update channel stays on Greasy Fork (listing 563609). The repo `deathrashed/lastfm-userscript` is a separate copy; check which is current. 17 `innerHTML` assignments remain for review.
 
-Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog.
+Install by opening the install link in a browser with Tampermonkey (or Violentmonkey) and confirming the dialog. The link only works after the repo is pushed.
